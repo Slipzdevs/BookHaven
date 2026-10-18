@@ -1,17 +1,14 @@
 import AppLayout from './components/layout/AppLayout'
 import KpiCard from './components/dashboard/KpiCard'
+import RecentSalesTable from './components/dashboard/RecentSalesTable'
+import SalesChart from './components/dashboard/SalesChart'
 import { sampleKpis } from './data/sampleKpis'
 import { useLanguage } from './i18n/LanguageContext'
+import { useFormatters } from './i18n/useFormatters'
 
 export default function App() {
-  const { language, t } = useLanguage()
-
-  const locale = language === 'km' ? 'km-KH' : 'en-US'
-  const currencyFormat = new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency: 'USD',
-  })
-  const numberFormat = new Intl.NumberFormat(locale)
+  const { t } = useLanguage()
+  const fmt = useFormatters()
 
   return (
     <AppLayout>
@@ -32,8 +29,8 @@ export default function App() {
             title={t(kpi.titleKey)}
             value={
               kpi.format === 'currency'
-                ? currencyFormat.format(kpi.value)
-                : numberFormat.format(kpi.value)
+                ? fmt.currency.format(kpi.value)
+                : fmt.number.format(kpi.value)
             }
             icon={kpi.icon}
             tone={kpi.tone}
@@ -41,6 +38,15 @@ export default function App() {
             changeLabel={t('kpi.vsLastMonth')}
           />
         ))}
+      </div>
+
+      <div className="mt-6 grid gap-6 xl:grid-cols-5">
+        <div className="min-w-0 xl:col-span-2">
+          <SalesChart />
+        </div>
+        <div className="min-w-0 xl:col-span-3">
+          <RecentSalesTable />
+        </div>
       </div>
     </AppLayout>
   )

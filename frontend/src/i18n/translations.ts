@@ -29,6 +29,21 @@ const en = {
   'kpi.booksInStock': 'Books in stock',
   'kpi.lowStock': 'Low stock items',
   'kpi.vsLastMonth': 'vs last month',
+
+  'chart.salesTitle': 'Sales overview',
+  'chart.salesSubtitle': 'Last 7 days',
+  'chart.salesAria': 'Bar chart of daily sales for the last 7 days',
+
+  'sales.recentTitle': 'Recent sales',
+  'sales.col.order': 'Order',
+  'sales.col.customer': 'Customer',
+  'sales.col.date': 'Date',
+  'sales.col.total': 'Total',
+  'sales.col.status': 'Status',
+
+  'status.completed': 'Completed',
+  'status.pending': 'Pending',
+  'status.refunded': 'Refunded',
 }
 
 export type Language = 'en' | 'km'
@@ -67,6 +82,21 @@ const km: Record<TranslationKey, string> = {
   'kpi.booksInStock': 'សៀវភៅក្នុងស្តុក',
   'kpi.lowStock': 'ទំនិញជិតអស់ស្តុក',
   'kpi.vsLastMonth': 'បើធៀបនឹងខែមុន',
+
+  'chart.salesTitle': 'ទិដ្ឋភាពទូទៅនៃការលក់',
+  'chart.salesSubtitle': '៧ ថ្ងៃចុងក្រោយ',
+  'chart.salesAria': 'ក្រាហ្វិកជួរឈរនៃការលក់ប្រចាំថ្ងៃក្នុងរយៈពេល ៧ ថ្ងៃចុងក្រោយ',
+
+  'sales.recentTitle': 'ការលក់ថ្មីៗ',
+  'sales.col.order': 'លេខបញ្ជាទិញ',
+  'sales.col.customer': 'អតិថិជន',
+  'sales.col.date': 'កាលបរិច្ឆេទ',
+  'sales.col.total': 'សរុប',
+  'sales.col.status': 'ស្ថានភាព',
+
+  'status.completed': 'បានបញ្ចប់',
+  'status.pending': 'កំពុងរង់ចាំ',
+  'status.refunded': 'បានសងប្រាក់វិញ',
 }
 
 export const translations: Record<Language, Record<TranslationKey, string>> = {
