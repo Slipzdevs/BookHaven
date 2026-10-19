@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddProblemDetails();
 builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
 {
     var connectionString = serviceProvider
@@ -16,6 +17,8 @@ builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
 });
 
 var app = builder.Build();
+
+app.UseExceptionHandler();
 
 app.MapControllers();
 

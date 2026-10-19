@@ -1,0 +1,105 @@
+using System.ComponentModel.DataAnnotations;
+using BookHaven.Api.Data;
+using BookHaven.Api.Dtos;
+using BookHaven.Api.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MySqlConnector;
+
+namespace BookHaven.Api.Controllers;
+
+[ApiController]
+[Route("api/books")]
+public class BooksController(AppDbContext database) : ControllerBase
+{
+    [HttpGet]
+    public async Task<ActionResult<PagedResult<BookResponse>>> List(
+        [FromQuery] string? search,
+        [FromQuery, Range(1, 100_000)] int page = 1,
+        [FromQuery, Range(1, 100)] int pageSize = 20,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<Book> query = database.Books.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(book =>
+                book.Title.Contains(term) ||
+                book.Author.Contains(term) ||
+                book.Isbn.Contains(term));
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var books = await query
+            .OrderBy(book => book.Title)
+            .ThenBy(book => book.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        var items = books.Select(BookResponse.From).ToList();
+        return Ok(new PagedResult<BookResponse>(items, page, pageSize, totalCount));
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<BookResponse>> GetById(int id, CancellationToken cancellationToken)
+    {
+        var book = await database.Books
+            .AsNoTracking()
+            .FirstOrDefaultAsync(b => b.Id == id, cancellationToken);
+
+        if (book is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(BookResponse.From(book));
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<BookResponse>> Create(
+        CreateBookRequest request,
+        CancellationToken cancellationToken)
+    {
+        var isbn = request.Isbn.Trim().ToUpperInvariant();
+
+        if (await database.Books.AnyAsync(b => b.Isbn == isbn, cancellationToken))
+        {
+            return DuplicateIsbn(isbn);
+        }
+
+        var book = new Book
+        {
+            Isbn = isbn,
+            Title = request.Title.Trim(),
+            Author = request.Author.Trim(),
+            Price = request.Price!.Value,
+            QuantityOnHand = request.QuantityOnHand!.Value,
+            ReorderLevel = request.ReorderLevel!.Value,
+        };
+
+        database.Books.Add(book);
+
+        try
+        {
+            await database.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (IsDuplicateKey(exception))
+        {
+            return DuplicateIsbn(isbn);
+        }
+
+        return CreatedAtAction(nameof(GetById), new { id = book.Id }, BookResponse.From(book));
+    }
+
+    private ObjectResult DuplicateIsbn(string isbn) =>
+        Problem(
+            title: "Duplicate ISBN",
+            detail: $"A book with ISBN {isbn} already exists.",
+            statusCode: StatusCodes.Status409Conflict);
+
+    private static bool IsDuplicateKey(DbUpdateException exception) =>
+        exception.InnerException is MySqlException { ErrorCode: MySqlErrorCode.DuplicateKeyEntry };
+}
