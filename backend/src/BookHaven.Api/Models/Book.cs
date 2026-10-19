@@ -18,4 +18,9 @@ public class Book
 
     /// <summary>Reorder when QuantityOnHand falls to or below this number.</summary>
     public int ReorderLevel { get; set; }
+
+    /// <summary>
+    /// Goes up by 1 on every update. Used to detect two people editing the same book at once.
+    /// </summary>
+    public int Version { get; set; } = 1;
 }

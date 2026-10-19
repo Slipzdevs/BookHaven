@@ -22,6 +22,8 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(book => book.Author).IsRequired().HasMaxLength(200);
         builder.Property(book => book.Price).HasPrecision(10, 2);
 
+        builder.Property(book => book.Version).IsConcurrencyToken();
+
         builder.HasIndex(book => book.Isbn).IsUnique();
     }
 }

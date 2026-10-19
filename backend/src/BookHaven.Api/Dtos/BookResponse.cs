@@ -10,7 +10,8 @@ public sealed record BookResponse(
     decimal Price,
     int QuantityOnHand,
     int ReorderLevel,
-    bool IsLowStock)
+    bool IsLowStock,
+    int Version)
 {
     public static BookResponse From(Book book) => new(
         book.Id,
@@ -20,5 +21,6 @@ public sealed record BookResponse(
         book.Price,
         book.QuantityOnHand,
         book.ReorderLevel,
-        book.QuantityOnHand <= book.ReorderLevel);
+        book.QuantityOnHand <= book.ReorderLevel,
+        book.Version);
 }
