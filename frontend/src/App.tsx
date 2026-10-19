@@ -1,4 +1,5 @@
 import AppLayout from './components/layout/AppLayout'
+import InventoryPanel from './components/dashboard/InventoryPanel'
 import KpiCard from './components/dashboard/KpiCard'
 import RecentSalesTable from './components/dashboard/RecentSalesTable'
 import SalesChart from './components/dashboard/SalesChart'
@@ -41,12 +42,16 @@ export default function App() {
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-5">
-        <div className="min-w-0 xl:col-span-2">
+        <div className="min-w-0 xl:col-span-3">
           <SalesChart />
         </div>
-        <div className="min-w-0 xl:col-span-3">
-          <RecentSalesTable />
+        <div className="min-w-0 xl:col-span-2">
+          <InventoryPanel />
         </div>
+      </div>
+
+      <div className="mt-6">
+        <RecentSalesTable />
       </div>
     </AppLayout>
   )

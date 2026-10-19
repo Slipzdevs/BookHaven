@@ -44,6 +44,13 @@ const en = {
   'status.completed': 'Completed',
   'status.pending': 'Pending',
   'status.refunded': 'Refunded',
+
+  'inventory.title': 'Low stock books',
+  'inventory.subtitle': 'Books below their reorder level',
+  'inventory.legend': 'Stock on hand / reorder level',
+  'inventory.status.out': 'Out of stock',
+  'inventory.status.critical': 'Critical',
+  'inventory.status.low': 'Low',
 }
 
 export type Language = 'en' | 'km'
@@ -97,6 +104,13 @@ const km: Record<TranslationKey, string> = {
   'status.completed': 'បានបញ្ចប់',
   'status.pending': 'កំពុងរង់ចាំ',
   'status.refunded': 'បានសងប្រាក់វិញ',
+
+  'inventory.title': 'សៀវភៅជិតអស់ស្តុក',
+  'inventory.subtitle': 'សៀវភៅដែលមានចំនួនក្រោមកម្រិតបញ្ជាទិញបន្ថែម',
+  'inventory.legend': 'ស្តុកដែលមាន / កម្រិតបញ្ជាទិញបន្ថែម',
+  'inventory.status.out': 'អស់ស្តុក',
+  'inventory.status.critical': 'ជិតអស់ខ្លាំង',
+  'inventory.status.low': 'ស្តុកទាប',
 }
 
 export const translations: Record<Language, Record<TranslationKey, string>> = {
