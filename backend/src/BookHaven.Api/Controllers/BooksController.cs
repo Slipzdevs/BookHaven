@@ -15,6 +15,7 @@ public class BooksController(AppDbContext database) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<PagedResult<BookResponse>>> List(
         [FromQuery] string? search,
+        [FromQuery] bool lowStock = false,
         [FromQuery, Range(1, 100_000)] int page = 1,
         [FromQuery, Range(1, 100)] int pageSize = 20,
         CancellationToken cancellationToken = default)
@@ -30,11 +31,18 @@ public class BooksController(AppDbContext database) : ControllerBase
                 book.Isbn.Contains(term));
         }
 
+        if (lowStock)
+        {
+            query = query.Where(book => book.QuantityOnHand <= book.ReorderLevel);
+        }
+
         var totalCount = await query.CountAsync(cancellationToken);
 
-        var books = await query
-            .OrderBy(book => book.Title)
-            .ThenBy(book => book.Id)
+        IOrderedQueryable<Book> ordered = lowStock
+            ? query.OrderBy(book => book.QuantityOnHand).ThenBy(book => book.Title).ThenBy(book => book.Id)
+            : query.OrderBy(book => book.Title).ThenBy(book => book.Id);
+
+        var books = await ordered
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
